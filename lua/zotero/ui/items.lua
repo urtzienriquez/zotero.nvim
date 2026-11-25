@@ -1068,6 +1068,24 @@ local function yank_citation_key()
   yank(vim.v.register, key, "citation key")
 end
 
+-- A citation of `keys` in the syntax of buffer `buf`'s filetype: citeref's (its default LaTeX
+-- command in TeX, Rnoweb and jnoweb; @key in Markdown) when it is installed, else \cite{} / @key.
+function M.format_citation(keys, buf)
+  local ft = vim.bo[buf].filetype
+  local ok, parse = pcall(require, "citeref.parse")
+  local latex = ok and parse.is_latex and parse.is_latex(ft)
+    or vim.tbl_contains({ "tex", "latex", "plaintex", "rnoweb", "jnoweb" }, ft)
+  if latex then
+    local cfg_ok, cfg = pcall(function() return require("citeref.config").get() end)
+    local cmd = cfg_ok and cfg and cfg.default_latex_format or "cite"
+    return ("\\%s{%s}"):format(cmd, table.concat(keys, ","))
+  end
+  if ok and parse.format_citation then
+    return parse.format_citation(keys)
+  end
+  return table.concat(vim.tbl_map(function(k) return "@" .. k end, keys), "; ")
+end
+
 local function yank_file_path()
   local item = item_under_cursor()
   if not item then
@@ -1227,6 +1245,33 @@ local function selected_items()
   return list
 end
 
+-- Inserts the citation of the item (or the selected items) at the cursor of the window the library
+-- was opened from, in its file's syntax, and goes back there (the library closes).
+local function insert_citation()
+  local keys = {}
+  for _, item in ipairs(selected_items()) do
+    local key = sql_str(item.citationKey)
+    if key ~= "" then
+      keys[#keys + 1] = key
+    end
+  end
+  if #keys == 0 then
+    async_mod.notify("zotero: no citation key to insert", vim.log.levels.INFO)
+    return
+  end
+  local win = require("zotero").origin_win
+  if not (win and vim.api.nvim_win_is_valid(win)) then
+    yank(vim.v.register, table.concat(keys, ","), "citation keys (no window to insert them in)")
+    return
+  end
+  vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "nx", false)
+  require("zotero.ui.layout").close()
+  vim.api.nvim_set_current_win(win)
+  local text = M.format_citation(keys, vim.api.nvim_win_get_buf(win))
+  vim.api.nvim_put({ text }, "c", true, true)
+end
+
+
 -- Runs a user-triggered tag action as a task and reports any error: nightly's
 -- vim.async doesn't surface errors from tasks nobody awaits.
 local function run_tag_action(name, fn, label)
@@ -1360,6 +1405,7 @@ function M.set_keymaps()
   map("n", "items_show_detail", on_enter, "show detail")
   map("n", "items_open_attachment", open_attachment, "open attachment")
   map("n", "items_yank_citation_key", yank_citation_key, "yank citation key")
+  map({ "n", "x" }, "items_insert_citation", insert_citation, "insert citation where you were")
   map("n", "items_yank_file_path", yank_file_path, "yank attachment file path")
 
   map("n", "items_open_url", open_link, "open URL/DOI in browser")

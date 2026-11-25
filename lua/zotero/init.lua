@@ -18,6 +18,7 @@ function M.open_library()
 
   require("zotero.ui.highlights").setup()
 
+  M.origin_win = vim.api.nvim_get_current_win() -- (where a citation goes: see insert_citation)
   layout.create_layout()
   layout.set_keymaps()
 

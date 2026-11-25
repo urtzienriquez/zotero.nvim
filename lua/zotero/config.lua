@@ -33,6 +33,8 @@ M.defaults = {
     items_toggle_read = "rr",
     -- y: yank (into the register given, e.g. "+yk for the clipboard)
     items_yank_citation_key = "yk",
+    -- i: insert the citation (of the item, or of a visual selection) where you were
+    items_insert_citation = "ic",
     items_yank_file_path = "yp",
     -- s: sort
     items_sort_title = "st",

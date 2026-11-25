@@ -117,6 +117,7 @@ CONFIGURATION                                            *zotero-config*
         items_toggle_read        = "rr",
         items_yank_citation_key  = "yk",   -- y: yank
         items_yank_file_path     = "yp",
+        items_insert_citation    = "ic",   -- i: insert where you were
         items_sort_title         = "st",   -- s: sort
         items_sort_year          = "sy",
         items_sort_date_added    = "sd",
@@ -618,6 +619,14 @@ Yank~                                               *zotero-items-yank-maps*
   y?              Open this help
   Like a normal yank, these use the register you give ("+yk copies to the
   system clipboard) or the default register.
+
+Insert~                                           *zotero-items-insert-maps*
+  ic              Insert the citation of the item (or of the items of a
+                  visual selection) at the cursor of the window you opened
+                  the library from, in that file's syntax: \cite{key} (or
+                  citeref.nvim's default command) in TeX, Rnoweb and
+                  jnoweb files, @key in Markdown; the library closes and
+                  you are back there
 
 Old keymaps~                                         *zotero-legacy-keymaps*
   Before this layout every action was `<leader>z` + a letter. To keep

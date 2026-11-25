@@ -151,6 +151,7 @@ require("zotero").setup({
     items_toggle_read        = "rr",
     items_yank_citation_key  = "yk",   -- y: yank
     items_yank_file_path     = "yp",
+    items_insert_citation    = "ic",   -- i: insert where you were
     items_sort_title         = "st",   -- s: sort
     items_sort_year          = "sy",
     items_sort_date_added    = "sd",
@@ -239,6 +240,7 @@ My Library, Feeds, Tags and collections with sub-collections are real Vim folds,
 | `R`         | Refresh (in a feed: fetch new items first)              |
 | `oo` / `ob` | Open attached file / open URL or DOI in the browser     |
 | `yk` / `yp` | Yank citation key / full path of the attached file (use `"+yk` for the clipboard) |
+| `ic`        | Insert the citation (of the item, or of a visual selection) at the cursor of the window you opened the library from, in that file's syntax (`\parencite{key}` in LaTeX and Noweb files, `@key` in Markdown; citeref.nvim's formats if installed), and go back there |
 | `ee` / `ef` | Edit metadata / fix attachment or update from a DOI     |
 | `aa`        | Attach a PDF to the item                                |
 | `ai`        | Import a PDF as a new item                              |
