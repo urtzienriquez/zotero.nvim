@@ -1,0 +1,17 @@
+{
+  "addons": {
+    "zotero-nvim-connector@urtzi": {
+      "updates": [
+        {
+          "version": "1.5.1",
+          "update_link": "https://github.com/urtzienriquez/zotero.nvim/releases/download/v2.1.0/zotero-nvim-connector@urtzi.xpi",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "7.0"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
